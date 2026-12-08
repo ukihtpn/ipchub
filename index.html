@@ -616,6 +616,21 @@
     width:100%;height:100%;object-fit:cover;object-position:center;display:block;
     background:#01060F;
   }
+  /* the clip is landscape. On a portrait phone, fit the whole frame (nothing
+     important is cut) and then zoom it so it fills the screen properly —
+     the zoom only trims the empty hexagon background at the far left/right. */
+  @media (max-aspect-ratio: 1/1){
+    .intro{overflow:hidden;}
+    .intro-vid{object-fit:contain;transform:scale(1.85);transform-origin:center;}
+    /* soft glow so the space above and below never reads as a black bar */
+    .intro::before{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 85% 42% at 50% 50%, rgba(0,110,220,.30) 0%, rgba(1,6,15,0) 72%);
+    }
+  }
+  @media (max-aspect-ratio: 1/2){
+    .intro-vid{transform:scale(2.15);}
+  }
   .intro-skip{
     position:absolute;right:16px;bottom:16px;
     padding:8px 18px;border-radius:999px;cursor:pointer;
